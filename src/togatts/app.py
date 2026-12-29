@@ -1,7 +1,7 @@
 import toga
 from toga.style import Pack
 from toga.style.pack import COLUMN, ROW
-from mylocale.TR import tr
+from mylocale.TR import TR
 import locale
 from gtts import gTTS
 
@@ -21,22 +21,21 @@ class TogaTTS(toga.App):
         self.lang = locale.getlocale()[0]
         self.file = f"{self.paths.app.absolute()}/resources/localisation.csv"
         main_box = toga.Box()
+        tr = TR(csv_file=self.file)
         self.text = toga.MultilineTextInput(
-            placeholder=tr(
-                csv_file=self.file, target_key="TEXTPLACEHOLDER", langcode=self.lang
-            ),
+            placeholder=tr.tr(target_key="TEXTPLACEHOLDER", langcode=self.lang),
             style=Pack(padding=10, flex=1),
         )
         self.select_lang = toga.Selection(
             items=languages, style=Pack(padding=10, flex=1)
         )
         speak_button = toga.Button(
-            text=tr(csv_file=self.file, target_key="SPEAKBUTTON", langcode=self.lang),
+            text=tr.tr(target_key="SPEAKBUTTON", langcode=self.lang),
             style=Pack(padding=10, flex=1),
             on_press=lambda _: self.speak(text=self.text.value),
         )
         save_button = toga.Button(
-            text=tr(csv_file=self.file, target_key="SAVEBUTTON", langcode=self.lang),
+            text=tr.tr(target_key="SAVEBUTTON", langcode=self.lang),
             style=Pack(padding=10, flex=1),
             on_press=lambda _: self.save(text=self.text.value),
         )
