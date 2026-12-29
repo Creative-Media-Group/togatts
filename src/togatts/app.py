@@ -17,26 +17,26 @@ else:
 
 class TogaTTS(toga.App):
     def startup(self):
-        languages = ["de", "en"]
+        languages = ["de", "en", "eo"]
         self.lang = locale.getlocale()[0]
         self.file = f"{self.paths.app.absolute()}/resources/localisation.csv"
         main_box = toga.Box()
         tr = TR(csv_file=self.file, langcode=self.lang)
         self.text = toga.MultilineTextInput(
             placeholder=tr.tr(target_key="TEXTPLACEHOLDER", langcode=self.lang),
-            style=Pack(padding=10, flex=1),
+            style=Pack(margin=10, flex=1),
         )
         self.select_lang = toga.Selection(
-            items=languages, style=Pack(padding=10, flex=1)
+            items=languages, style=Pack(margin=10, flex=1)
         )
         speak_button = toga.Button(
             text=tr.tr(target_key="SPEAKBUTTON", langcode=self.lang),
-            style=Pack(padding=10, flex=1),
+            style=Pack(margin=10, flex=1),
             on_press=lambda _: self.speak(text=self.text.value),
         )
         save_button = toga.Button(
             text=tr.tr(target_key="SAVEBUTTON", langcode=self.lang),
-            style=Pack(padding=10, flex=1),
+            style=Pack(margin=10, flex=1),
             on_press=lambda _: self.save(text=self.text.value),
         )
         main_box.add(self.text)
