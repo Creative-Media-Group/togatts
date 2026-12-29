@@ -17,7 +17,10 @@ else:
 
 class TogaTTS(toga.App):
     def startup(self):
-        languages = ["de", "en", "eo"]
+        if platform == "android":
+            languages = ["de", "en", "eo"]
+        else:
+            languages = ["de", "en", "eo"]
         if platform == "android":
             self.lang = str(
                 self._impl.native.getResources().getConfiguration().getLocales().get(0)
