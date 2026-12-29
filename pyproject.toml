@@ -1,12 +1,14 @@
-# This project was generated with 0.3.19 using template: https://github.com/beeware/briefcase-template@v0.3.19
+# This project was generated with 0.4.8 using template: https://github.com/beeware/briefcase-template @ v0.4.8
 [tool.briefcase]
-project_name = "Toga TTS"
+project_name = "togatts"
 bundle = "de.cmg"
 version = "0.0.3"
 url = "https://cmg.de/togatts"
-license.file = "LICENSE"
-author = "Jane Developer"
-author_email = "jane@cmg.de"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "tct123", email = "42028373+tct123@users.noreply.github.com" },
+]
 
 [tool.briefcase.app.togatts]
 formal_name = "Toga TTS"
@@ -20,18 +22,16 @@ requires = ["mylocale", "gTTS"]
 test_requires = ["pytest"]
 
 [tool.briefcase.app.togatts.macOS]
-universal_build = true
-requires = ["toga-cocoa~=0.4.8", "std-nslog~=1.0.3", "playsound"]
+requires = ["toga-cocoa~=0.6.0", "std-nslog~=2.0.0; python_version < '3.14'"]
 
 [tool.briefcase.app.togatts.linux]
-requires = ["toga-gtk~=0.4.8", "playsound"]
+requires = ["toga-gtk~=0.6.0", "playsound"]
 
 [tool.briefcase.app.togatts.linux.system.debian]
 system_requires = [
     # Needed to compile pycairo wheel
     "libcairo2-dev",
-    # Needed to compile PyGObject wheel
-    "libgirepository1.0-dev",
+    "libgirepository-2.0-dev",
     "espeak-ng",
     "ffmpeg",
     "libespeak1",
@@ -40,11 +40,10 @@ system_requires = [
 system_runtime_requires = [
     # Needed to provide GTK and its GI bindings
     "gir1.2-gtk-3.0",
-    "libgirepository-1.0-1",
+    "libgirepository-2.0-0",
     # Dependencies that GTK looks for at runtime
     "libcanberra-gtk3-module",
     # Needed to provide WebKit2 at runtime
-    # Note: Debian 11 and Ubuntu 20.04 require gir1.2-webkit2-4.0 instead
     # "gir1.2-webkit2-4.1",
 ]
 
@@ -68,7 +67,7 @@ system_runtime_requires = [
     # Dependencies that GTK looks for at runtime
     "libcanberra-gtk3",
     # Needed to provide WebKit2 at runtime
-    "webkit2gtk3",
+    "webkit2gtk4.1",
 ]
 
 [tool.briefcase.app.togatts.linux.system.suse]
@@ -105,7 +104,7 @@ system_requires = [
     # Dependencies that GTK looks for at runtime
     "libcanberra",
     # Needed to provide WebKit2
-    # "webkit2gtk",
+    "webkit2gtk",
 ]
 
 system_runtime_requires = [
@@ -140,30 +139,36 @@ linuxdeploy_plugins = ["DEPLOY_GTK_VERSION=3 gtk"]
 
 [tool.briefcase.app.togatts.linux.flatpak]
 flatpak_runtime = "org.gnome.Platform"
-flatpak_runtime_version = "47"
+flatpak_runtime_version = "48"
 flatpak_sdk = "org.gnome.Sdk"
 
 [tool.briefcase.app.togatts.windows]
-requires = ["toga-winforms~=0.4.8", "playsound"]
+requires = ["toga-winforms~=0.6.0", "playsound"]
 
 # Mobile deployments
 [tool.briefcase.app.togatts.iOS]
-requires = ["toga-iOS~=0.4.8", "std-nslog~=1.0.3"]
+requires = ["toga-iOS~=0.6.0"]
 
 [tool.briefcase.app.togatts.android]
-requires = ["toga-android~=0.4.8"]
+requires = ["toga-android~=0.6.0"]
 
-base_theme = "Theme.MaterialComponents.Light.DarkActionBar"
+base_theme = "Theme.Material3.DayNight"
 
 build_gradle_dependencies = [
-    "com.google.android.material:material:1.12.0",
+    "com.google.android.material:material:1.13.0",
     # Needed for DetailedList
     "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0",
     # Needed for MapView
     "org.osmdroid:osmdroid-android:6.1.20",
+    # Needed for WebView
+    "androidx.webkit:webkit:1.15.0",
 ]
+
+# Needed for WebView
+build_gradle_extra_content = """
+chaquopy.defaultConfig.staticProxy("toga_android.widgets.internal.webview")
+"""
 
 # Web deployments
 [tool.briefcase.app.togatts.web]
-requires = ["toga-web~=0.4.8"]
-style_framework = "Shoelace v2.3"
+requires = ["toga-web~=0.6.0"]
