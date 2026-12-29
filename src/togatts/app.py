@@ -21,7 +21,7 @@ class TogaTTS(toga.App):
         self.lang = locale.getlocale()[0]
         self.file = f"{self.paths.app.absolute()}/resources/localisation.csv"
         main_box = toga.Box()
-        tr = TR(csv_file=self.file)
+        tr = TR(csv_file=self.file, langcode=self.lang)
         self.text = toga.MultilineTextInput(
             placeholder=tr.tr(target_key="TEXTPLACEHOLDER", langcode=self.lang),
             style=Pack(padding=10, flex=1),
