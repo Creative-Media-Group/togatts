@@ -18,7 +18,16 @@ else:
 class TogaTTS(toga.App):
     def startup(self):
         languages = ["de", "en", "eo"]
-        self.lang = locale.getlocale()[0]
+        if platform == "android":
+            self.lang = str(
+                self._impl.native.getResources().getConfiguration().getLocales().get(0)
+            ).split("_")[0]
+            # self.formal_name = (
+            #    tr.tr( target_key="FORMALNAME", langcode=self.lang),
+            # )
+
+        else:
+            self.lang = locale.getlocale()[0].split("_")[0]
         self.file = f"{self.paths.app.absolute()}/resources/localisation.csv"
         main_box = toga.Box()
         tr = TR(csv_file=self.file, langcode=self.lang)
