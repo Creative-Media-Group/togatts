@@ -60,4 +60,6 @@ var/
 
 # Briefcase log files
 logs/
-*.mp3
+
+# Briefcase local configuratoin
+.briefcase/
